@@ -63,7 +63,7 @@ Additional information:
 
 This is a REST API backend written in Java. It should be built with maven.
 
-On a Debian or Ubuntu distribution, we can install Java and maven like this:
+On Debian or Ubuntu, install Maven with apt and install a Java 25 JDK from a source that provides that version:
 
 ```
 apt-get install maven
@@ -87,8 +87,8 @@ java -Xmx8m -Xms8m -jar words.jar
 Additional information:
 
 - the server listens on port 8080
-- compilation requires `maven` (on most distributions, this will automatically install a JDK, which includes a Java compiler)
-- execution doesn't require `maven` or a Java compiler; only the JRE (Java Runtime Environment) is necessary, and in Debian and Ubuntu it can be provided by the `default-jre` package
+- compilation requires Maven and a Java 25 JDK (including the Java compiler)
+- execution doesn't require Maven or a Java compiler; a Java 25 JRE is sufficient
 
 
 ### db

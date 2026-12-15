@@ -61,7 +61,7 @@ Informations supplémentaires :
 
 C'est un serveur API REST en Java. Il se compile avec maven.
 
-Sur une distribution Debian/Ubuntu, on peut installer Java et maven comme suit :
+Sous Debian/Ubuntu, installez Maven avec apt et installez un JDK Java 25 depuis une source qui fournit cette version :
 
 ```
 apt-get install maven
@@ -85,8 +85,8 @@ java -Xmx8m -Xms8m -jar words.jar
 Informations supplémentaires :
 
 - le serveur écoute sur le port 8080
-- pour la compilation il faut avoir maven et un compilateur Java (qui est généralement installé automatiquement comme dépendance quand on installe maven)
-- pour l'exécution il n'y a pas besoin du JDK (compilateur Java) mais seulement le JRE (Java Runtime Environment), qu'on peut installer sous Debian et Ubuntu via le paquetage `default-jre`
+- pour la compilation, il faut Maven et un JDK Java 25 (avec le compilateur Java)
+- pour l'exécution, Maven et le compilateur ne sont pas nécessaires ; un JRE Java 25 suffit
 
 
 ### db

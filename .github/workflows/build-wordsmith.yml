@@ -1,0 +1,39 @@
+name: Build Wordsmith
+
+on:
+  pull_request:
+    types: [labeled]
+
+jobs:
+  build-and-push:
+    if: github.event.label.name == 'build-wordsmith'
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        service: [db, words, web]
+
+    env:
+      IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/wordsmith-${{ matrix.service }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: docker build -t $IMAGE:build ./${{ matrix.service }}
+
+      - name: Login Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Tag & Push
+        run: |
+          SHA=${GITHUB_SHA::7}
+          PR=pr-${{ github.event.pull_request.number }}
+          for TAG in latest $SHA $PR; do
+            docker tag $IMAGE:build $IMAGE:$TAG
+            docker push $IMAGE:$TAG
+          done
