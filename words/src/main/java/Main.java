@@ -3,7 +3,6 @@ import com.google.common.base.Supplier;
 import com.google.common.base.Suppliers;
 import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpServer;
-
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.sql.*;
@@ -12,7 +11,6 @@ import java.util.NoSuchElementException;
 public class Main {
     public static void main(String[] args) throws Exception {
         Class.forName("org.postgresql.Driver");
-
         HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
         server.createContext("/noun", handler(Suppliers.memoize(() -> randomWord("nouns"))));
         server.createContext("/verb", handler(Suppliers.memoize(() -> randomWord("verbs"))));
