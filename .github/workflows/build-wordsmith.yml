@@ -2,16 +2,20 @@ name: Build Wordsmith
 
 on:
   pull_request:
-    types: [labeled]          # déclenché quand un label est ajouté
+    types: [labeled]
 
 jobs:
   build-and-push:
+    if: github.event.label.name == 'buildTP'
     runs-on: ubuntu-latest
+
     strategy:
       matrix:
-        service: [db, words, web]   # 3 jobs en parallèle
+        service: [db, words, web]
+
     env:
       IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/wordsmith-${{ matrix.service }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
